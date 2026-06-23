@@ -1,0 +1,29 @@
+{
+  "name": "tearable",
+  "version": "1.0.3",
+  "description": "An infinite stack of paper layers you can grab, stretch, and shred.",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'No build step needed'",
+    "postinstall": "npx patch-package",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open": "npx cap open android",
+    "android:install": "powershell -ExecutionPolicy Bypass -File scripts/android-install-debug.ps1",
+    "android:gradle": "powershell -ExecutionPolicy Bypass -File scripts/android-gradle.ps1"
+  },
+  "author": "iBellowrld",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor-firebase/authentication": "^7.5.0",
+    "@capacitor/android": "^7.4.2",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/cli": "^7.4.2",
+    "@capacitor/core": "^7.4.2",
+    "@capacitor/push-notifications": "^7.0.6",
+    "@capacitor/share": "^7.0.0",
+    "firebase": "^11.10.0",
+    "patch-package": "^8.0.1"
+  }
+}

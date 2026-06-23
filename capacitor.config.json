@@ -1,0 +1,23 @@
+{
+  "appId": "com.ibellowrld.tearable",
+  "appName": "Tearable",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#DDD9D0"
+    },
+    "FirebaseAuthentication": {
+      "authDomain": "comtearable.firebaseapp.com",
+      "skipNativeAuth": false,
+      "providers": ["google.com"]
+    }
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Android build outputs
+android/app/build/
+android/app/release/
+android/.gradle/
+android/build/
+android/local.properties
+android/captures/
+.externalNativeBuild/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Env files (already in global .gitignore_global, but belt and suspenders)
+.env
+.env.*
+!.env.example
+
+# Capacitor
+android/app/src/main/assets/public/
+
+# Signing
+**/key.properties
+**/my-release-key
+**/*.keystore
+**/*.jks
+
+# Firebase/local service configs
+**/google-services.json
+
+# Temporary/reference experiments
+temp_blackhole/

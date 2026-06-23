@@ -1,0 +1,10 @@
+Tearable v1.0.3
+
+What changed:
+- Added Firebase sign-in support with Google, email/password, and guest login.
+- Improved the auth screen UI, spacing, button shadows, and Android hardware back behavior.
+- Added native Android share support.
+- Improved Liquid Glass on Android with better full-screen sizing and touch movement.
+- Added push notification registration and notification channel support.
+- Fixed Canva / Liquid Glass library placeholder display and locked placeholder emoji placement.
+- Refined the New Canvas popup and Liquid Glass announcement behavior.

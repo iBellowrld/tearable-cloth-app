@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Liquid Glass</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Open lens controls" aria-expanded="false">Controls</button>
+  <!--
+Web based liquid glass with cross-browser support.
+
+This works by building a texture off screen and passing it back into your glass lens object. This is effective and peformant to a limited parent container and limited cost.
+
+You can probably build a system similiar that will support page scroll (entire DOM) by sort of caching (loading and unloading elements) off screen, but it'd likely be expensive and would require a lot of tuning.
+
+Current iteration for chroma is too expensive, especially for mobile, just left it there for info. Can probably increase performance by 50% by consolidating the displacment passes.
+
+Generates a displacement map on a canvas as PNG,
+feed it into an SVG feDisplacementMap filter,
+and apply that with
+CSS filter (not backdrop-filter, which Safari can't do with SVG)
+to a duplicated copy of the scene behind the lens.
+Give the filter a fresh id every update to bypass Safari's filter-caching issue.
+
+Learned about this id synch workaround via Aave team. https://aave.com/design/building-glass-for-the-web
+
+-->
+
+  <div class="playground" id="canvas">
+    <!-- the real, interactive scene (anything in here refracts) -->
+    <div class="scene" id="scene">
+      <div class="background-image"></div>
+      <h2 class="caption unselectable">Liquid&nbsp;Glass</h2>
+      <div class="orb"></div>
+    </div>
+
+    <div class="lens" id="lens">
+      <!-- clips the composited inner layers to the rounded rect: a child with filter/blend escapes
+           the parent's border-radius+overflow clip in WebKit, leaving square corners -->
+      <div class="lens-clip" id="lensClip">
+        <div class="lens-blur" id="blurWrap">
+          <div class="lens-refraction" id="refraction"></div>
+        </div>
+        <!-- glass colour tint: blended over the refraction, beneath the glint -->
+        <div class="lens-tint" id="tintLayer"></div>
+        <!-- specular highlight: a static CSS overlay above the refraction (was 2 SVG filter passes) -->
+        <div class="lens-glint" id="glintLayer"></div>
+      </div>
+    </div>
+
+    <!-- minimize / menu toggle: persistent icon button, 20px up from the canvas bottom, centered.
+         The lens animates onto it; the icon sits on top of the glass and crossfades X <-> ... -->
+    <button class="fab" id="fab" type="button" aria-label="Toggle menu">
+      <svg class="ic ic-x" viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/>
+      </svg>
+      <svg class="ic ic-dots" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="panel" id="settingsPanel" aria-hidden="true">
+    <div class="panel-header"><h3>Lens controls</h3><button class="panel-close" id="panelClose" type="button" aria-label="Close lens controls">&times;</button></div>
+    <label>Depth      <input type="range" id="depth"  min="0"   max="120" step="1"    value="60"><span class="val" id="depth-v">60</span></label>
+    <label>Splay      <input type="range" id="splay"   min="2"   max="40"  step="1"    value="2"><span class="val" id="splay-v">2</span></label>
+    <label>Feather    <input type="range" id="feather" min="0"   max="40"  step="1"    value="24"><span class="val" id="feather-v">24</span></label>
+    <label>Curvature  <input type="range" id="curve"   min="0.3" max="3"   step="0.1"  value="2"><span class="val" id="curve-v">2</span></label>
+    <label>Blur       <input type="range" id="blur"   min="0"   max="5"   step="0.01" value="0"><span class="val" id="blur-v">0</span></label>
+    <label>Chromatic  <input type="range" id="chroma" min="0"   max="0.25" step="0.01" value="0.0"><span class="val" id="chroma-v">0</span></label>
+    <label>Glint      <input type="range" id="glint"  min="0"   max="150" step="5"    value="25"><span class="val" id="glint-v">25</span></label>
+    <label>Tint       <input type="range" id="tint"   min="0"   max="1"   step="0.01" value="0"><span class="val" id="tint-v">0</span></label>
+    <label>Tint color <input type="color" id="tintColor" value="#ffffff"></label>
+    <div class="presets">
+      <button type="button" class="preset" data-preset="soft">Simple glass</button>
+      <button type="button" class="preset" data-preset="thick">Thick glass</button>
+      <button type="button" class="preset" data-preset="frosted">Frosted glass</button>
+      <button type="button" class="preset" data-preset="cut">Cut glass</button>
+      <button type="button" class="preset" data-preset="plexi">Orange plexiglass</button>
+    </div>
+  </div>
+
+  <!-- fresh <filter> gets injected here each frame -->
+  <svg id="filter-housing" width="0" height="0" xmlns:xlink="http://www.w3.org/1999/xlink"
+       style="position:absolute"></svg>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

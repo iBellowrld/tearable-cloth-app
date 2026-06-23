@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tearable</string>
+    <string name="title_activity_main">Tearable</string>
+    <string name="package_name">com.ibellowrld.tearable</string>
+    <string name="custom_url_scheme">com.ibellowrld.tearable</string>
+    <string name="default_notification_channel_id">new_canvas</string>
+</resources>
